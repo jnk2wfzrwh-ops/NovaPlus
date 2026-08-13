@@ -10,7 +10,7 @@ jobs:
 
       - name: Setup Theos
         run: |
-          bash -c "<LaTex>(curl -fsSL https://raw.githubusercontent.com/theos/theos/master/bin/install-theos)"           echo "THEOS=~/theos" >></LaTex>GITHUB_ENV
+          bash -c "$(curl -fsSL https://raw.githubusercontent.com/theos/theos/master/bin/install-theos)"
 
       - name: Build Dylib
         run: |
@@ -21,4 +21,4 @@ jobs:
         uses: actions/upload-artifact@v3
         with:
           name: NovaPlus-Dylib
-          path: .theos/obj/*.dylib
+          path: .theos/obj/debug/*.dylib
