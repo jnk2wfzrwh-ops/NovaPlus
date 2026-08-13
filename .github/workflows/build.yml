@@ -1,0 +1,24 @@
+name: Build NovaPlus Dylib
+on: [push, workflow_dispatch]
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Setup Theos
+        run: |
+          bash -c "<LaTex>(curl -fsSL https://raw.githubusercontent.com/theos/theos/master/bin/install-theos)"           echo "THEOS=~/theos" >></LaTex>GITHUB_ENV
+
+      - name: Build Dylib
+        run: |
+          export THEOS=~/theos
+          make FINALPACKAGE=1
+          
+      - name: Upload Dylib
+        uses: actions/upload-artifact@v3
+        with:
+          name: NovaPlus-Dylib
+          path: .theos/obj/*.dylib
